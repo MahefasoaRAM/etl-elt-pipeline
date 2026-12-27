@@ -28,6 +28,10 @@ Installer sur le poste local :
 - `curl` pour les contrôles de disponibilité de SeaweedFS ;
 - au moins 4 Go de mémoire disponibles pour Docker.
 
+Metabase reçoit une limite de `1 Go` et un tas Java maximal de `768 Mo`. Cette
+configuration est nécessaire pour éviter l’erreur `OutOfMemoryError: Java heap space`
+pendant son démarrage.
+
 Vérifier l’installation :
 
 ```bash

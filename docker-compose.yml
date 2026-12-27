@@ -126,6 +126,7 @@ services:
     environment:
       MB_DB_FILE: /metabase-data/metabase.db
       MB_ENCRYPTION_SECRET_KEY: ${MB_ENCRYPTION_SECRET_KEY}
+      JAVA_OPTS: "-Xms256m -Xmx768m"
     volumes:
       - metabase_data:/metabase-data
     ports:
@@ -141,7 +142,7 @@ services:
         condition: service_healthy
     networks:
       - etl-network
-    mem_limit: 512m
+    mem_limit: 1g
     restart: unless-stopped
 
 networks:
