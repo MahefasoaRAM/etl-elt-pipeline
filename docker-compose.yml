@@ -1,0 +1,159 @@
+name: tp_etl
+services:
+  postgres:
+    image: postgres:17
+    container_name: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - etl-network
+    mem_limit: 512m
+    restart: unless-stopped
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:latest
+    container_name: seaweedfs
+    command:
+      - server
+      - -dir=/data
+      - -s3
+      - -s3.config=/etc/seaweedfs/configs3.json
+      - -ip.bind=0.0.0.0
+    environment:
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY}
+      S3_SECRET_KEY: ${S3_SECRET_KEY}
+    volumes:
+      - seaweedfs_data:/data
+      - ./configs3.json:/etc/seaweedfs/configs3.json:ro
+    ports:
+      - "8333:8333"
+      - "9333:9333"
+      - "8080:8080"
+      - "8888:8888"
+    networks:
+      - etl-network
+    mem_limit: 512m
+    restart: unless-stopped
+
+  nifi:
+    image: apache/nifi:2.13.0
+    container_name: nifi
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD}
+      NIFI_WEB_PROXY_HOST: localhost:8443
+    volumes:
+      - nifi_config:/opt/nifi/nifi-current/conf
+      - nifi_flow:/opt/nifi/nifi-current/flowfile_repository
+      - nifi_content:/opt/nifi/nifi-current/content_repository
+      - nifi_provenance:/opt/nifi/nifi-current/provenance_repository
+      - nifi_state:/opt/nifi/nifi-current/state
+      - ./jdbc:/opt/nifi/nifi-current/jdbc
+    ports:
+      - "8443:8443"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_started
+    networks:
+      - etl-network
+    mem_limit: 1g
+    restart: unless-stopped
+
+  depot-s3:
+    build:
+      context: .
+      dockerfile: Dockerfile.depot-s3
+    container_name: depot-s3
+    env_file:
+      - .env
+    environment:
+      S3_ENDPOINT: http://seaweedfs:8333
+    volumes:
+      - ./referentiels:/app/referentiels:ro
+      - ./livraisons:/app/livraisons:ro
+      - ./livraisons_supplementaires:/app/livraisons_supplementaires:ro
+    depends_on:
+      seaweedfs:
+        condition: service_started
+    networks:
+      - etl-network
+
+  depot-s3-watcher:
+    build:
+      context: .
+      dockerfile: Dockerfile.depot-s3
+    container_name: depot-s3-watcher
+    env_file:
+      - .env
+    environment:
+      S3_ENDPOINT: http://seaweedfs:8333
+    command:
+      - python
+      - scripts/depot_s3.py
+      - --include-supplementaires
+      - --watch
+      - --watch-interval
+      - "10"
+    volumes:
+      - ./referentiels:/app/referentiels:ro
+      - ./livraisons:/app/livraisons:ro
+      - ./livraisons_supplementaires:/app/livraisons_supplementaires:ro
+    depends_on:
+      seaweedfs:
+        condition: service_started
+    networks:
+      - etl-network
+    restart: unless-stopped
+
+  metabase:
+    image: metabase/metabase:v0.65.12.3
+    container_name: metabase
+    env_file:
+      - .env
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+      MB_ENCRYPTION_SECRET_KEY: ${MB_ENCRYPTION_SECRET_KEY}
+    volumes:
+      - metabase_data:/metabase-data
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://localhost:3000/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - etl-network
+    mem_limit: 512m
+    restart: unless-stopped
+
+networks:
+  etl-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  seaweedfs_data:
+  nifi_config:
+  nifi_flow:
+  nifi_content:
+  nifi_provenance:
+  nifi_state:
+  metabase_data:

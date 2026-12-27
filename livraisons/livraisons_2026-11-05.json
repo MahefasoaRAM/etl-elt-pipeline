@@ -1,0 +1,264 @@
+[
+  {
+    "num_bon": "BL-2026-000279",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TNR-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0003",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0016",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0012",
+        "quantite": 12
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000280",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TNR-02",
+    "lignes": [
+      {
+        "ref_produit": "P-0015",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0011",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0034",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0026",
+        "quantite": 48
+      },
+      {
+        "ref_produit": "P-0027",
+        "quantite": 24
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000281",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TNR-03",
+    "lignes": [
+      {
+        "ref_produit": "P-0003",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0024",
+        "quantite": 120
+      },
+      {
+        "ref_produit": "P-0032",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0021",
+        "quantite": 36
+      },
+      {
+        "ref_produit": "P-0033",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0009",
+        "quantite": 60
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000282",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TNR-04",
+    "lignes": [
+      {
+        "ref_produit": "P-0010",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0015",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0008",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0014",
+        "quantite": 6
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000283",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-FIA-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0032",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0007",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0027",
+        "quantite": 120
+      },
+      {
+        "ref_produit": "P-0036",
+        "quantite": 36
+      },
+      {
+        "ref_produit": "P-0013",
+        "quantite": 6
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000284",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-ATB-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0014",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0002",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0019",
+        "quantite": 120
+      },
+      {
+        "ref_produit": "P-0021",
+        "quantite": 60
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000285",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TMM-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0011",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0035",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0019",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0027",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0014",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0003",
+        "quantite": 48
+      },
+      {
+        "ref_produit": "P-0006",
+        "quantite": 12
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000286",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TMM-02",
+    "lignes": [
+      {
+        "ref_produit": "P-0006",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0032",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0031",
+        "quantite": 48
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000287",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-TLE-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0011",
+        "quantite": 120
+      },
+      {
+        "ref_produit": "P-0024",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0032",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0004",
+        "quantite": 24
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000288",
+    "date_livraison": "2026-11-05",
+    "ref_magasin": "MAG-ATS-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0017",
+        "quantite": 48
+      },
+      {
+        "ref_produit": "P-0007",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0022",
+        "quantite": 120
+      },
+      {
+        "ref_produit": "P-0021",
+        "quantite": 6
+      },
+      {
+        "ref_produit": "P-0036",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0032",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0023",
+        "quantite": 12
+      }
+    ]
+  }
+]

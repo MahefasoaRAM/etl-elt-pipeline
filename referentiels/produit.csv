@@ -1,0 +1,37 @@
+ref_produit;libelle_produit;categorie;ref_fournisseur
+P-0001;Riz blanc 25 kg;Épicerie;F01
+P-0002;Riz rouge 5 kg;Épicerie;F06
+P-0003;Huile 1 L;Épicerie;F07
+P-0004;Sucre 1 kg;Épicerie;F08
+P-0005;Farine 1 kg;Épicerie;F01
+P-0006;Sel iodé 500 g;Épicerie;F06
+P-0007;Pâtes 500 g;Épicerie;F07
+P-0008;Haricots secs 1 kg;Épicerie;F08
+P-0009;Café moulu 250 g;Épicerie;F01
+P-0010;Eau minérale 1,5 L;Boissons;F02
+P-0011;Jus de goyave 1 L;Boissons;F03
+P-0012;Limonade 33 cl;Boissons;F07
+P-0013;Thé vert 100 g;Boissons;F02
+P-0014;Jus de litchi 1 L;Boissons;F03
+P-0015;Boisson gazeuse 1 L;Boissons;F07
+P-0016;Lait UHT 1 L;Produits laitiers;F02
+P-0017;Yaourt nature x4;Produits laitiers;F08
+P-0018;Fromage frais 200 g;Produits laitiers;F02
+P-0019;Beurre 250 g;Produits laitiers;F08
+P-0020;Lait en poudre 400 g;Produits laitiers;F02
+P-0021;Savon 200 g;Hygiène;F04
+P-0022;Dentifrice 75 ml;Hygiène;F07
+P-0023;Shampoing 250 ml;Hygiène;F04
+P-0024;Papier toilette x4;Hygiène;F07
+P-0025;Couches T3 x30;Hygiène;F04
+P-0026;Lessive 1 kg;Entretien;F04
+P-0027;Javel 1 L;Entretien;F05
+P-0028;Liquide vaisselle 500 ml;Entretien;F04
+P-0029;Éponges x3;Entretien;F05
+P-0030;Désinfectant sol 1 L;Entretien;F04
+P-0031;Sardines 125 g;Conserves;F01
+P-0032;Tomates concassées 400 g;Conserves;F06
+P-0033;Petits pois 400 g;Conserves;F01
+P-0034;Corned-beef 340 g;Conserves;F06
+P-0035;Thon 160 g;Conserves;F01
+P-0036;Maïs doux 300 g;Conserves;F06

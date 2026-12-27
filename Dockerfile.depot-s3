@@ -1,0 +1,10 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY scripts/depot_s3.py scripts/depot_s3.py
+
+CMD ["python", "scripts/depot_s3.py"]

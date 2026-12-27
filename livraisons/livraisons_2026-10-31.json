@@ -1,0 +1,140 @@
+[
+  {
+    "num_bon": "BL-2026-000242",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-TNR-03",
+    "lignes": [
+      {
+        "ref_produit": "P-0032",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0007",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0001",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0029",
+        "quantite": 60
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000243",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-TNR-04",
+    "lignes": [
+      {
+        "ref_produit": "P-0021",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0019",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0004",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0018",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0024",
+        "quantite": 12
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000244",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-AMB-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0001",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0010",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0028",
+        "quantite": 6
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000245",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-FIA-02",
+    "lignes": [
+      {
+        "ref_produit": "P-0022",
+        "quantite": 48
+      },
+      {
+        "ref_produit": "P-0014",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0026",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0003",
+        "quantite": 12
+      },
+      {
+        "ref_produit": "P-0025",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0028",
+        "quantite": 48
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000246",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-TLE-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0030",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0018",
+        "quantite": 24
+      },
+      {
+        "ref_produit": "P-0028",
+        "quantite": 12
+      }
+    ]
+  },
+  {
+    "num_bon": "BL-2026-000247",
+    "date_livraison": "2026-10-31",
+    "ref_magasin": "MAG-DIE-01",
+    "lignes": [
+      {
+        "ref_produit": "P-0032",
+        "quantite": 36
+      },
+      {
+        "ref_produit": "P-0030",
+        "quantite": 60
+      },
+      {
+        "ref_produit": "P-0009",
+        "quantite": 36
+      }
+    ]
+  }
+]
