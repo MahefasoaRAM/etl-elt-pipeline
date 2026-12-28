@@ -13,6 +13,44 @@ EXCEPTION WHEN others THEN
   RETURN NULL;
 END $$;
 
+CREATE OR REPLACE FUNCTION charger_produits() RETURNS INT
+LANGUAGE plpgsql AS $$
+DECLARE
+  v_manquants TEXT;
+  v_nb        INT;
+BEGIN
+  SELECT string_agg(DISTINCT COALESCE(NULLIF(TRIM(s.ref_fournisseur), ''), '(vide)'), ', ')
+    INTO v_manquants
+    FROM stg_produit s
+   WHERE NOT EXISTS (SELECT 1 FROM fournisseur f
+                      WHERE f.reference = UPPER(TRIM(s.ref_fournisseur)));
+  IF v_manquants IS NOT NULL THEN
+    RAISE EXCEPTION 'Produits non chargés, fournisseurs absents : %', v_manquants;
+  END IF;
+
+  INSERT INTO categorie (nom)
+  SELECT DISTINCT TRIM(categorie)
+    FROM stg_produit
+   WHERE TRIM(COALESCE(categorie, '')) <> ''
+  ON CONFLICT (nom) DO NOTHING;
+
+  INSERT INTO produit (reference, nom, categorie_id, fournisseur_id)
+  SELECT DISTINCT ON (UPPER(TRIM(s.ref_produit)))
+         UPPER(TRIM(s.ref_produit)), TRIM(s.libelle_produit),
+         c.categorie_id, f.fournisseur_id
+    FROM stg_produit s
+    JOIN categorie   c ON c.nom = TRIM(s.categorie)
+    JOIN fournisseur f ON f.reference = UPPER(TRIM(s.ref_fournisseur))
+   ORDER BY UPPER(TRIM(s.ref_produit))
+  ON CONFLICT (reference) DO UPDATE
+  SET nom = EXCLUDED.nom,
+      categorie_id = EXCLUDED.categorie_id,
+      fournisseur_id = EXCLUDED.fournisseur_id;
+  GET DIAGNOSTICS v_nb = ROW_COUNT;
+
+  RETURN v_nb;
+END $$;
+
 CREATE OR REPLACE FUNCTION charger_livraisons(
   p_nom TEXT, p_source TEXT, p_hash TEXT, p_json TEXT
 ) RETURNS TEXT
@@ -24,6 +62,10 @@ DECLARE
 BEGIN
   IF EXISTS (SELECT 1 FROM fichier WHERE hash_sha256 = p_hash) THEN
     RETURN 'DEJA_TRAITE';
+  END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM produit) OR NOT EXISTS (SELECT 1 FROM magasin) THEN
+    RAISE EXCEPTION 'Référentiels non chargés (produit ou magasin vide)';
   END IF;
 
   v_json := p_json::JSONB;
